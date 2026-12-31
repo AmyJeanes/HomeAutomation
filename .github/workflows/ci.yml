@@ -40,7 +40,7 @@ jobs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     
     - name: Connect to Kubernetes
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/connect-k8s@ab18f548f9b348fe3b5362ba4a3ded522c95edce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/connect-k8s@87eb6ce4b9a1f396763a36681dd3dc7f8d42212c # main
       with:
         kubeconfig: "${{ secrets.KUBECONFIG }}"
         hostname: "${{ vars.KUBERNETES_API_HOSTNAME }}"
@@ -60,10 +60,10 @@ jobs:
       working-directory: charts
 
     - name: Wait for certificate to be ready
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/wait-kube-certificate@ab18f548f9b348fe3b5362ba4a3ded522c95edce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/wait-kube-certificate@87eb6ce4b9a1f396763a36681dd3dc7f8d42212c # main
       with:
         name: "homeautomation-tls"
 
     - name: Disconnect from Kubernetes
       if: always()
-      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/disconnect-k8s@ab18f548f9b348fe3b5362ba4a3ded522c95edce # main
+      uses: AmyJeanes/Abyss-Infrastructure/.github/actions/disconnect-k8s@87eb6ce4b9a1f396763a36681dd3dc7f8d42212c # main
